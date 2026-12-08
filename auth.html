@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AMF Pipeline authorization</title>
+<style>body{font-family:Georgia,serif;max-width:640px;margin:60px auto;padding:0 20px;line-height:1.6;color:#222}#c{font-family:monospace;font-size:15px;word-break:break-all;background:#f3f1ec;padding:14px;border:1px solid #ccc}button{font-size:18px;padding:10px 18px;margin-top:12px;cursor:pointer}</style></head>
+<body>
+<h1>AMF Pipeline authorization</h1>
+<div id="ok" hidden><p>Copy this one-time code and paste it into the GitHub workflow <b>youtube-auth</b>. It expires in a few minutes.</p><div id="c"></div><button id="b">Copy code</button> <span id="m"></span></div>
+<p id="err" hidden></p>
+<p id="none">This page is only used by the Against Modern Fitness channel to connect its own YouTube account to its publishing tool. <a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a></p>
+<script>
+var q=new URLSearchParams(location.search),code=q.get('code'),e=q.get('error');
+if(code){document.getElementById('ok').hidden=false;document.getElementById('c').textContent=code;document.getElementById('none').hidden=true;
+document.getElementById('b').onclick=function(){navigator.clipboard.writeText(code).then(function(){document.getElementById('m').textContent='Copied';});};
+history.replaceState(null,'',location.pathname);}
+else if(e){var p=document.getElementById('err');p.hidden=false;p.textContent='Authorization was not completed: '+e;}
+</script>
+</body></html>
